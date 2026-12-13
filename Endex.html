@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLO</title>
+<style>
+  :root { --black:#111111; --beige:#E8DCC8; --beige-dark:#C9B896; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Helvetica Neue',Arial,sans-serifNeue',Arial,sans-serif; background:var(--beige); color:var(--black); }
+  header { background:var(--black); color:var(--beige); display:flex; justify-content:space-between; align-items:center; padding:20px 6%; position:sticky; top:0; z-index:10; }
+  .logo { font-size:28px; font-weight:700; letter-spacing:8px; }
+  nav a { color:var(--beige); text-decoration:none; margin-left:28px; font-size:14px; letter-spacing:2px; }
+  nav a:hover { color:var(--beige-dark); }
+  .hero { background:var(--black); color:var(--beige); text-align:center; padding:120px 6%; }
+  .hero h1 { font-size:64px; letter-spacing:18px; font-weight:300; }
+  .hero p { margin:20px 0 36px; letter-spacing:3px; font-size:14px; color:var(--beige-dark); }
+  .btn { display:inline-block; background:var(--beige); color:var(--black); padding:14px 36px; text-decoration:none; letter-spacing:3px; font-size:13px; border:1px solid var(--beige); transition:.3s; }
+  .btn:hover { background:transparent; color:var(--beige); }
+  section { padding:80px 6%; }
+  h2 { text-align:center; letter-spacing:6px; font-weight:400; margin-bottom:50px; font-size:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:30px; }
+  .card { background:var(--black); color:var(--beige); text-align:center; padding-bottom:24px; }
+  .card .img { height:280px; background:linear-gradient(135deg,#2a2a2a,#111); display:flex; align-items:center; justify-content:center; color:var(--beige-dark); letter-spacing:4px; font-size:13px; overflow:hidden; }
+  .card .img img { width:100%; height:100%; object-fit:cover; }
+  .card h3 { margin:20px 0 6px; font-weight:400; letter-spacing:3px; font-size:16px; }
+  .card p { color:var(--beige-dark); margin-bottom:16px; }
+  .card a { color:var(--beige); font-size:12px; letter-spacing:2px; border-bottom:1px solid var(--beige); text-decoration:none; padding-bottom:2px; }
+  .about { background:var(--black); color:var(--beige); text-align:center; }
+  .about p { max-width:600px; margin:0 auto; line-height:1.9; color:var(--beige-dark); }
+  .contact { text-align:center; }
+  .contact p { margin-bottom:26px; letter-spacing:1px; }
+  .contact .btn { background:var(--black); color:var(--beige); border-color:var(--black); }
+  .contact .btn:hover { background:transparent; color:var(--black); }
+  footer { background:var(--black); color:var(--beige-dark); text-align:center; padding:24px; font-size:12px; letter-spacing:3px; }
+  .wa-float { position:fixed; bottom:24px; right:24px; background:var(--black); color:var(--beige); border:2px solid var(--beige); padding:14px 22px; text-decoration:none; letter-spacing:2px; font-size:13px; z-index:20; }
+  @media(max-width:600px){ .hero h1{font-size:40px;letter-spacing:10px;} nav{display:none;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" id="brandName">SOLO</div>
+  <nav>
+    <a href="#collection">COLLECTION</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1 id="heroName">SOLO</h1>
+  <p id="tagline"></p>
+  <a class="btn" id="heroBtn" href="#">ORDER ON WHATSAPP</a>
+</div>
+
+<section id="collection">
+  <h2>COLLECTION</h2>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section id="about" class="about">
+  <h2>ABOUT</h2>
+  <p id="aboutText"></p>
+</section>
+
+<section id="contact" class="contact">
+  <h2>CONTACT</h2>
+  <p id="contactText"></p>
+  <a class="btn" id="contactBtn" href="#">CHAT WITH US</a>
+</section>
+
+<footer id="footerText"></footer>
+
+<a class="wa-float" id="floatBtn" href="#">WHATSAPP</a>
+
+<script>
+  // ============================================
+  //  EDIT HERE - change everything from this block
+  // ============================================
+  const SETTINGS = {
+    brand: "SOLO",
+    tagline: "MINIMAL. TIMELESS. YOURS.",
+    whatsappDisplay: "0324 6490357",
+    whatsappNumber: "923246490357",   // country code + number, no plus, no spaces
+    currency: "Rs.",
+    about: "SOLO is a clothing brand built on simplicity. Clean cuts, quality fabric and neutral tones that go with everything."
+  };
+
+  // Add, remove or edit products here.
+  // image: put a photo link or file name like "tee.jpg", or leave "" for a plain box.
+  const PRODUCTS = [
+    { name: "CLASSIC TEE",       price: 1800, image: "" },
+    { name: "OVERSIZED HOODIE",  price: 4500, image: "" },
+    { name: "LINEN SHIRT",       price: 3200, image: "" },
+    { name: "STRAIGHT TROUSERS", price: 3800, image: "" }
+  ];
+  // ============================================
+  //  Nothing below needs to be changed
+  // ============================================
+
+  const waLink = (msg) => "https://wa.me/" + SETTINGS.whatsappNumber + (msg ? "?text=" + encodeURIComponent(msg) : "");
+
+  document.title = SETTINGS.brand;
+  document.getElementById("brandName").textContent = SETTINGS.brand;
+  document.getElementById("heroName").textContent = SETTINGS.brand;
+  document.getElementById("tagline").textContent = SETTINGS.tagline;
+  document.getElementById("aboutText").textContent = SETTINGS.about;
+  document.getElementById("contactText").textContent = "WhatsApp: " + SETTINGS.whatsappDisplay;
+  document.getElementById("footerText").textContent = "\u00A9 2026 " + SETTINGS.brand + ". ALL RIGHTS RESERVED.";
+  ["heroBtn", "contactBtn", "floatBtn"].forEach(id => document.getElementById(id).href = waLink());
+
+  const grid = document.getElementById("productGrid");
+  PRODUCTS.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const imgHtml = p.image ? '<img src="' + p.image + '" alt="' + p.name + '">' : "PHOTO";
+    card.innerHTML =
+      '<div class="img">' + imgHtml + '</div>' +
+      '<h3>' + p.name + '</h3>' +
+      '<p>' + SETTINGS.currency + ' ' + p.price.toLocaleString() + '</p>' +
+      '<a href="' + waLink("I want to order: " + p.name) + '">ORDER</a>';
+    grid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
